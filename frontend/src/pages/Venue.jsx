@@ -55,7 +55,7 @@ export default function Venue() {
             <Clock size={22} />
             <div>
               <span>TIME</span>
-              <strong>Time to be announced</strong>
+              <strong>19:00</strong>
             </div>
           </div>
         </div>

@@ -8,7 +8,7 @@ import { useMusic } from '../MusicContext.jsx'
 export default function Invitation() {
   const navigate = useNavigate()
   const { isPlaying, toggleMusic } = useMusic()
-  const eventDate = new Date('2026-12-25T18:00:00+05:30')
+  const eventDate = new Date('2026-12-25T19:00:00+05:30')
 
   const calculateTime = () => {
     const difference = Math.max(0, eventDate.getTime() - Date.now())
