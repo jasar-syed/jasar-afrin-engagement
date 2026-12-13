@@ -1,9 +1,13 @@
-import { API_BASE_URL } from '../config.js';
+import { API_BASE_URL } from '../config.js'
 import { useState } from 'react'
 import { Heart, ArrowLeft, CheckCircle, MapPin } from 'lucide-react'
 import './RSVP.css'
+import { useLanguage } from '../LanguageContext.jsx'
+import LanguageSelector from '../LanguageSelector.jsx'
 
 function RSVP() {
+  const { t } = useLanguage()
+
   const [form, setForm] = useState({
     guestName: '',
     attendance: '',
@@ -58,7 +62,7 @@ function RSVP() {
       setSubmitted(true)
     } catch (err) {
       console.error('RSVP submission error:', err)
-      setError(err.message || 'Unable to submit your response. Please try again.')
+      setError(err.message || t('error'))
     } finally {
       setLoading(false)
     }
@@ -67,15 +71,16 @@ function RSVP() {
   if (submitted) {
     return (
       <main className="rsvp-page">
+        <LanguageSelector />
         <section className="rsvp-card success-card">
           <div className="rsvp-heart"><CheckCircle size={54} /></div>
-          <p className="rsvp-eyebrow">JASAR & AFRIN · 25 DECEMBER 2026</p>
-          <h1>Thank You!</h1>
-          <p>Your response has been received successfully.</p>
-          <p>We're so happy you shared your wishes with us!</p>
+          <p className="rsvp-eyebrow">{t('coupleNamesUpper')} · 25 DECEMBER 2026</p>
+          <h1>{t('thankYou')}</h1>
+          <p>{t('received')}</p>
+          <p>{t('happy')}</p>
           <Heart size={22} />
           <button onClick={() => window.location.href = '/'}>
-            Back to Welcome
+            {t('backWelcome')}
           </button>
         </section>
       </main>
@@ -84,41 +89,40 @@ function RSVP() {
 
   return (
     <main className="rsvp-page">
+      <LanguageSelector />
+
       <a href="/venue" className="rsvp-back">
-        <ArrowLeft size={17} /> Back to Venue
+        <ArrowLeft size={17} /> {t('backVenue')}
       </a>
 
       <section className="rsvp-card">
         <div className="rsvp-decoration">✦</div>
         <div className="rsvp-heart"><Heart size={27} /></div>
 
-        <p className="rsvp-eyebrow">JASAR & AFRIN · 25 DECEMBER 2026</p>
+        <p className="rsvp-eyebrow">{t('coupleNamesUpper')} · 25 DECEMBER 2026</p>
 
-        <h1>Kindly Respond</h1>
-
-        <p className="rsvp-description">
-          Your presence would make our special day even more memorable.
-        </p>
+        <h1>{t('respond')}</h1>
+        <p className="rsvp-description">{t('rsvpDescription')}</p>
 
         <form onSubmit={handleSubmit}>
-          <label htmlFor="guestName">Guest Full Name *</label>
+          <label htmlFor="guestName">{t('guestName')} *</label>
           <input
             id="guestName"
             name="guestName"
             value={form.guestName}
             onChange={update}
-            placeholder="Enter your full name"
+            placeholder={t('enterName')}
             required
             maxLength={100}
           />
 
-          <label>Will you be attending? *</label>
+          <label>{t('attendingQuestion')} *</label>
 
           <div className="attendance-options">
             {[
-              ['ATTENDING', 'We will attend the engagement', '❤️'],
-              ['MAYBE', 'Not Sure Yet', '🤔'],
-              ['DECLINED', 'Regretfully Declines', '💌'],
+              ['ATTENDING', t('attending'), '❤️'],
+              ['MAYBE', t('maybe'), '🤔'],
+              ['DECLINED', t('declined'), '💌'],
             ].map(([value, label, emoji]) => (
               <label
                 className={`attendance-option ${
@@ -141,7 +145,7 @@ function RSVP() {
           </div>
 
           <label htmlFor="members">
-            Total members attending {form.attendance === 'ATTENDING' ? '*' : '(Only if attending)'}
+            {t('members')} {form.attendance === 'ATTENDING' ? '*' : t('onlyIf')}
           </label>
           <input
             id="members"
@@ -151,20 +155,19 @@ function RSVP() {
             max="50"
             value={form.members}
             onChange={update}
-            placeholder="Enter total number of members"
+            placeholder={t('enterMembers')}
             required={form.attendance === 'ATTENDING'}
-            disabled={false}
           />
 
           <label htmlFor="requests">
-            Any wishes or special message? <span className="optional">(Optional)</span>
+            {t('wishes')} <span className="optional">{t('optional')}</span>
           </label>
           <textarea
             id="requests"
             name="requests"
             value={form.requests}
             onChange={update}
-            placeholder="Share your wishes with Jasar & Afrin..."
+            placeholder={t('wishesPlaceholder')}
             rows="4"
             maxLength={1000}
           />
@@ -176,7 +179,7 @@ function RSVP() {
             className="rsvp-submit"
             disabled={loading || !form.attendance}
           >
-            {loading ? 'Sending...' : 'Send My Response'}
+            {loading ? t('sending') : t('send')}
             {!loading && <Heart size={17} />}
           </button>
         </form>
@@ -187,10 +190,10 @@ function RSVP() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <MapPin size={16} /> View Venue & Get Directions
+          <MapPin size={16} /> {t('viewVenue')}
         </a>
 
-        <p className="rsvp-footer">With love, Jasar & Afrin ♡</p>
+        <p className="rsvp-footer">With love, {t('coupleNames')} ♡</p>
       </section>
     </main>
   )

@@ -23,3 +23,28 @@ body {
 button, input, textarea, select {
   font: inherit;
 }
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d9b878;
+  border-radius: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.language-selector select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #70451f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
